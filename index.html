@@ -30,6 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:image" content="https://studiodebelezasa.com.br/assets/selo.webp" />
 <meta name="twitter:image:alt" content="Selo do Studio de Beleza S/A. A beleza que você merece" />
 <link rel="icon" href="assets/monograma.webp" />
+<link rel="preload" as="image" href="assets/espaco-1.webp" fetchpriority="high" />
 <title>Studio de Beleza S/A: Mechas, Morena Iluminada e Alisamentos em Mossoró/RN</title>
 <script type="application/ld+json">
 {
@@ -377,6 +378,84 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .contact-cta .btn{flex:1 1 100%}
     .faq summary{padding:20px 22px;font-size:15.5px}
     .faq .answer{padding:0 22px 22px}
+  }
+
+  /* ---------- popup de boas-vindas com fotos do espaço ---------- */
+  body.popup-open{overflow:hidden}
+  .welcome{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:rgba(14,10,7,.74);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    opacity:0;transition:opacity .4s ease}
+  .welcome[hidden]{display:none}
+  .welcome.is-open{opacity:1}
+  .welcome.is-closing{opacity:0;transition-duration:.25s}
+  .welcome-card{position:relative;width:min(920px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;
+    overscroll-behavior:contain;display:grid;grid-template-columns:1.04fr .96fr;
+    background:#161110;color:#fff;border:1px solid rgba(198,161,91,.55);border-radius:30px;
+    box-shadow:0 40px 90px rgba(0,0,0,.55);
+    transform:translateY(18px) scale(.985);transition:transform .45s cubic-bezier(.22,.9,.3,1)}
+  .welcome.is-open .welcome-card{transform:none}
+  .welcome.is-closing .welcome-card{transform:translateY(10px) scale(.99);transition-duration:.25s}
+  .welcome-close{position:absolute;top:14px;right:14px;z-index:5;width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:rgba(20,16,13,.72);color:#fff;border:1px solid rgba(198,161,91,.65);
+    transition:background .25s,color .25s,transform .25s}
+  .welcome-close:hover{background:var(--gold);color:var(--ink)}
+  .welcome-close svg{width:19px;height:19px}
+  .welcome-close:focus-visible,.welcome-arrow:focus-visible,.welcome-dot:focus-visible,
+  .welcome-actions .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  .welcome-media{position:relative;min-height:600px;background:#241a14;overflow:hidden;touch-action:pan-y}
+  .welcome-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+  .welcome-slide.is-active{opacity:1}
+  .welcome-slide img{width:100%;height:100%;object-fit:cover;object-position:center 36%}
+  .welcome-media::after{content:"";position:absolute;inset:auto 0 0;height:110px;pointer-events:none;
+    background:linear-gradient(to top,rgba(14,10,7,.55),transparent)}
+  .welcome-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:rgba(20,16,13,.55);color:#fff;border:1px solid rgba(255,255,255,.4);
+    transition:background .25s,color .25s,border-color .25s}
+  .welcome-arrow:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .welcome-arrow svg{width:18px;height:18px}
+  .welcome-prev{left:14px}
+  .welcome-next{right:14px}
+  .welcome-dots{position:absolute;left:0;right:0;bottom:14px;z-index:4;display:flex;gap:4px;justify-content:center}
+  .welcome-dot{width:34px;height:34px;padding:0;border:none;background:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center}
+  .welcome-dot::before{content:"";width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.55);
+    transition:width .35s,background .35s}
+  .welcome-dot[aria-current="true"]::before{width:28px;background:var(--gold)}
+
+  .welcome-panel{position:relative;display:flex;flex-direction:column;justify-content:center;
+    padding:52px 46px;background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(107,74,53,.55),transparent 68%),#161110}
+  .welcome-panel .mono{width:64px;height:auto;filter:invert(1);mix-blend-mode:screen;margin-bottom:24px}
+  .welcome-panel .kicker{text-indent:0}
+  .welcome-title{font-family:var(--serif);font-weight:600;font-size:clamp(38px,4.6vw,52px);
+    line-height:1.1;margin:16px 0 0;color:#fff}
+  .welcome-title em{font-style:italic;color:var(--gold)}
+  .welcome-text{margin:20px 0 0;color:rgba(245,239,230,.8);font-size:15.5px;font-weight:300;line-height:1.7}
+  .welcome-text strong{color:#fff;font-weight:500}
+  .welcome-info{margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(198,161,91,.35);
+    font-size:13px;font-weight:500;letter-spacing:.06em;color:rgba(245,239,230,.75)}
+  .welcome-info b{color:var(--gold);font-weight:600}
+  .welcome-actions{display:grid;gap:13px;margin-top:30px}
+  .welcome-actions .btn{width:100%;padding:16px 24px}
+
+  @media (max-width:760px){
+    .welcome{padding:14px;align-items:center}
+    .welcome-card{grid-template-columns:1fr;max-height:calc(100dvh - 28px);border-radius:24px}
+    .welcome-media{min-height:0;height:min(40dvh,360px)}
+    .welcome-panel{padding:30px 26px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .welcome-panel .mono{width:48px;margin-bottom:16px}
+    .welcome-title{font-size:36px;margin-top:12px}
+    .welcome-text{margin-top:14px;font-size:14.5px}
+    .welcome-info{margin-top:18px;padding-top:16px}
+    .welcome-actions{margin-top:22px}
+    .welcome-actions .btn{min-height:54px}
+    .welcome-arrow{width:40px;height:40px}
+  }
+  @media (max-width:760px) and (max-height:680px){
+    .welcome-media{height:30dvh}
+    .welcome-panel .mono{display:none}
   }
 </style>
 </head>
@@ -876,6 +955,188 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
   pref.addEventListener("input", update);
   update();
+})();
+</script>
+
+<!-- POPUP DE BOAS-VINDAS: fotos do espaço, surge a cada abertura do site -->
+<div class="welcome" id="welcome" hidden>
+  <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-text">
+    <button type="button" class="welcome-close" id="welcome-close" aria-label="Fechar boas-vindas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+
+    <div class="welcome-media" id="welcome-media" aria-roledescription="carrossel" aria-label="Fotos do espaço do Studio de Beleza S/A">
+      <div class="welcome-slide is-active">
+        <img src="assets/espaco-1.webp" alt="Espaço do Studio de Beleza S/A com cadeiras marrons, espelhos ovais iluminados e quadros dourados" width="900" height="1200" fetchpriority="high">
+      </div>
+      <div class="welcome-slide" aria-hidden="true">
+        <img src="assets/espaco-2.webp" alt="Vista ampla do Studio de Beleza S/A, com as estações de atendimento e o piso claro" width="900" height="1600">
+      </div>
+      <div class="welcome-slide" aria-hidden="true">
+        <img src="assets/espaco-3.webp" alt="Detalhe das cadeiras e dos espelhos com luz dourada do Studio de Beleza S/A" width="900" height="1200">
+      </div>
+      <button type="button" class="welcome-arrow welcome-prev" id="welcome-prev" aria-label="Foto anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="welcome-arrow welcome-next" id="welcome-next" aria-label="Próxima foto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="welcome-dots" id="welcome-dots">
+        <button type="button" class="welcome-dot" aria-label="Ver foto 1 do espaço" aria-current="true"></button>
+        <button type="button" class="welcome-dot" aria-label="Ver foto 2 do espaço" aria-current="false"></button>
+        <button type="button" class="welcome-dot" aria-label="Ver foto 3 do espaço" aria-current="false"></button>
+      </div>
+    </div>
+
+    <div class="welcome-panel">
+      <img class="mono" src="assets/monograma.webp" alt="" aria-hidden="true">
+      <p class="kicker">Studio de Beleza S/A</p>
+      <h2 class="welcome-title" id="welcome-title">Bem-vinda ao <em>Studio</em></h2>
+      <p class="welcome-text" id="welcome-text">Este é o nosso espaço na Boa Vista, em Mossoró: <strong>mechas, morena iluminada e alisamentos</strong> com avaliação presencial e teste de mecha antes da química. A beleza que você merece, com hora marcada.</p>
+      <p class="welcome-info"><b>Seg a sáb, 9h30 às 18h</b> · Rua Lopes Trovão, 804, Boa Vista</p>
+      <div class="welcome-actions">
+        <a class="btn btn-gold" id="welcome-whats" href="https://wa.me/5584998058554?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20de%20Beleza%20S%2FA%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.03h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <button type="button" class="btn btn-outline-light" id="welcome-explore">Conhecer o Studio</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var popup = document.getElementById("welcome");
+  if (!popup) return;
+  var card = popup.querySelector(".welcome-card");
+  var media = document.getElementById("welcome-media");
+  var slides = popup.querySelectorAll(".welcome-slide");
+  var dots = popup.querySelectorAll(".welcome-dot");
+  var closeBtn = document.getElementById("welcome-close");
+  var exploreBtn = document.getElementById("welcome-explore");
+  var whatsBtn = document.getElementById("welcome-whats");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var index = 0;
+  var timer = null;
+  var resumeTimer = null;
+  var isOpen = false;
+  var lastFocus = null;
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach(function (slide, i) {
+      slide.classList.toggle("is-active", i === index);
+      if (i === index) { slide.removeAttribute("aria-hidden"); }
+      else { slide.setAttribute("aria-hidden", "true"); }
+    });
+    dots.forEach(function (dot, i) {
+      dot.setAttribute("aria-current", i === index ? "true" : "false");
+    });
+  }
+
+  function stopAuto() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function startAuto() {
+    stopAuto();
+    if (!isOpen || reduceMotion || document.hidden) return;
+    timer = setInterval(function () { show(index + 1); }, 3600);
+  }
+  function pauseAfterInteract() {
+    stopAuto();
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(startAuto, 8000);
+  }
+
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    popup.hidden = false;
+    document.body.classList.add("popup-open");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { popup.classList.add("is-open"); });
+    });
+    closeBtn.focus({ preventScroll: true });
+    startAuto();
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    stopAuto();
+    if (resumeTimer) clearTimeout(resumeTimer);
+    popup.classList.remove("is-open");
+    popup.classList.add("is-closing");
+    document.body.classList.remove("popup-open");
+    setTimeout(function () {
+      popup.hidden = true;
+      popup.classList.remove("is-closing");
+    }, reduceMotion ? 0 : 260);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  document.getElementById("welcome-next").addEventListener("click", function () {
+    show(index + 1); pauseAfterInteract();
+  });
+  document.getElementById("welcome-prev").addEventListener("click", function () {
+    show(index - 1); pauseAfterInteract();
+  });
+  dots.forEach(function (dot, i) {
+    dot.addEventListener("click", function () { show(i); pauseAfterInteract(); });
+  });
+
+  var touchX = null;
+  media.addEventListener("touchstart", function (e) {
+    touchX = e.changedTouches[0].clientX;
+    stopAuto();
+  }, { passive: true });
+  media.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var delta = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(delta) > 42) show(index + (delta < 0 ? 1 : -1));
+    pauseAfterInteract();
+  }, { passive: true });
+
+  popup.addEventListener("mouseenter", stopAuto);
+  popup.addEventListener("mouseleave", startAuto);
+  popup.addEventListener("focusin", stopAuto);
+  popup.addEventListener("focusout", function (e) {
+    if (!popup.contains(e.relatedTarget)) startAuto();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { stopAuto(); } else { startAuto(); }
+  });
+
+  closeBtn.addEventListener("click", close);
+  exploreBtn.addEventListener("click", close);
+  whatsBtn.addEventListener("click", close);
+  popup.addEventListener("click", function (e) {
+    if (e.target === popup) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key === "ArrowRight") { show(index + 1); pauseAfterInteract(); return; }
+    if (e.key === "ArrowLeft") { show(index - 1); pauseAfterInteract(); return; }
+    if (e.key !== "Tab") return;
+    var focusables = card.querySelectorAll("a[href], button:not([disabled])");
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  });
+
+  /* Surge a cada abertura/retorno ao site, uma vez por visita:
+     fechar libera a navegação e rolar a página não o traz de volta. */
+  setTimeout(open, 550);
 })();
 </script>
 
