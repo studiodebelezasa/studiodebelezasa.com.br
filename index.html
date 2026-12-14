@@ -130,24 +130,42 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   nav.main a:hover{color:var(--gold)}
   .btn-top{padding:13px 28px;min-height:48px;white-space:nowrap;font-size:14.5px}
 
-  /* ---------- hero ---------- */
+  /* ---------- hero: fotos do espaço/recepção ao fundo, em crossfade ---------- */
   .hero{position:relative;background:var(--ink);color:#fff;text-align:center;overflow:hidden;
         padding:104px 24px 96px}
-  .hero::before{content:"";position:absolute;inset:0;
-    background:radial-gradient(ellipse 70% 55% at 50% 32%,rgba(198,161,91,.20),transparent 65%)}
-  .hero .watermark{position:absolute;right:-70px;top:50%;transform:translateY(-50%);width:min(520px,80vw);
-    opacity:.07;filter:invert(1);mix-blend-mode:screen;pointer-events:none}
-  .hero .inner{position:relative;max-width:860px;margin:0 auto}
+  .hero-bg{position:absolute;inset:0}
+  .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;
+    opacity:0;transition:opacity 1.6s ease}
+  .hero-slide.is-active{opacity:1}
+  @media (prefers-reduced-motion:no-preference){
+    .hero-slide{transform:scale(1.07);transition:opacity 1.6s ease,transform 7.5s linear}
+    .hero-slide.is-active{transform:scale(1)}
+  }
+  /* overlay escuro forte, mais fechado no centro (textos) e nas bordas verticais,
+     para a foto aparecer nas laterais sem tirar a leitura de nada */
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 82% 66% at 50% 44%,rgba(12,9,7,.46),rgba(12,9,7,.12) 68%,rgba(12,9,7,0) 82%),
+      linear-gradient(180deg,rgba(12,9,7,.80) 0%,rgba(12,9,7,.70) 36%,rgba(12,9,7,.74) 66%,rgba(12,9,7,.90) 100%)}
+  .hero .inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
   .hero .selo{width:132px;height:132px;object-fit:cover;border-radius:50%;margin:0 auto 34px;
-    box-shadow:0 18px 44px rgba(0,0,0,.45);border:1px solid rgba(198,161,91,.6)}
+    box-shadow:0 18px 44px rgba(0,0,0,.6);border:1px solid rgba(198,161,91,.75)}
   .kicker{font-size:12px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0;text-indent:.34em}
-  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,7.5vw,76px);line-height:1.08;margin:22px 0 0}
+  .hero .kicker{color:#DCBB7E;text-shadow:0 1px 12px rgba(0,0,0,.75)}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,7.5vw,76px);line-height:1.08;margin:22px 0 0;
+    text-shadow:0 2px 26px rgba(0,0,0,.65)}
   .hero .slogan{font-family:var(--serif);font-size:clamp(15px,2.6vw,20px);font-weight:600;letter-spacing:.42em;
-    text-transform:uppercase;color:rgba(245,239,230,.85);margin:26px 0 0;text-indent:.42em}
-  .hero .sub{max-width:640px;margin:26px auto 0;color:rgba(245,239,230,.78);font-size:17px;font-weight:300}
+    text-transform:uppercase;color:rgba(245,239,230,.97);margin:26px 0 0;text-indent:.42em;
+    text-shadow:0 1px 14px rgba(0,0,0,.75)}
+  .hero .sub{max-width:640px;margin:26px auto 0;color:rgba(245,239,230,.95);font-size:17px;font-weight:300;
+    text-shadow:0 1px 14px rgba(0,0,0,.8)}
   .hero .sub strong{color:#fff;font-weight:500}
   .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:42px}
-  .proof{margin-top:34px;font-size:14.5px;color:rgba(245,239,230,.85)}
+  .hero .btn-gold{box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .hero .btn-outline-light{background:rgba(16,12,10,.58);border-color:rgba(255,255,255,.68);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .hero .btn-outline-light:hover{background:rgba(16,12,10,.72);border-color:var(--gold);color:#DCBB7E}
+  .proof{margin-top:34px;font-size:14.5px;color:rgba(245,239,230,.95);text-shadow:0 1px 12px rgba(0,0,0,.8)}
   .stars{color:var(--gold);letter-spacing:3px}
   .proof b{color:#fff;font-weight:700}
 
@@ -484,9 +502,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="inicio">
 
-  <!-- HERO -->
+  <!-- HERO: fundo em carrossel com as fotos do espaço e da recepção -->
   <div class="hero">
-    <img class="watermark" src="assets/monograma.webp" alt="" aria-hidden="true">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true">
+      <img class="hero-slide is-active" src="assets/espaco-1.webp" alt="" width="900" height="1200" fetchpriority="high" decoding="async">
+      <img class="hero-slide" src="assets/recepcao-1.webp" alt="" width="900" height="1200" loading="lazy" decoding="async">
+      <img class="hero-slide" src="assets/espaco-2.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
+      <img class="hero-slide" src="assets/recepcao-2.webp" alt="" width="900" height="1200" loading="lazy" decoding="async">
+      <img class="hero-slide" src="assets/espaco-3.webp" alt="" width="900" height="1200" loading="lazy" decoding="async">
+      <img class="hero-slide" src="assets/recepcao-3.webp" alt="" width="900" height="1200" loading="lazy" decoding="async">
+    </div>
     <div class="inner">
       <img class="selo" src="assets/selo.webp" alt="Selo do Studio de Beleza S/A. A beleza que você merece" width="900" height="900">
       <p class="kicker">Mechas, morena iluminada e alisamentos na Boa Vista, Mossoró/RN</p>
@@ -1149,6 +1174,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Surge a cada abertura/retorno ao site, uma vez por visita:
      fechar libera a navegação e rolar a página não o traz de volta. */
   setTimeout(open, 550);
+})();
+</script>
+
+<script>
+/* Fundo do hero: crossfade suave entre as fotos do espaço e da recepção.
+   Sem troca automática para quem prefere movimento reduzido; pausa com o
+   popup aberto, fora da tela ou com a aba oculta. */
+(function () {
+  var bg = document.getElementById("hero-bg");
+  if (!bg) return;
+  var slides = bg.querySelectorAll(".hero-slide");
+  if (slides.length < 2) return;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceMotion.matches) return;
+
+  var index = 0;
+  var heroVisible = true;
+  var timer = null;
+
+  function advance() {
+    if (document.hidden || !heroVisible || reduceMotion.matches) return;
+    if (document.body.classList.contains("popup-open")) return;
+    slides[index].classList.remove("is-active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("is-active");
+  }
+  function start() {
+    if (!timer) timer = setInterval(advance, 5200);
+  }
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      heroVisible = entries[0].isIntersecting;
+    }, { threshold: 0.05 }).observe(bg);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { stop(); } else { start(); }
+  });
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener("change", function () {
+      if (reduceMotion.matches) { stop(); } else { start(); }
+    });
+  }
+  start();
 })();
 </script>
 
